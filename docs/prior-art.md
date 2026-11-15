@@ -36,3 +36,10 @@
 - https://www.anthropic.com/research/mythos-preview
 - https://www.cve.org/Resources/Roles/Cnas/FrontierAiResearcherCNAsPilot.pdf
 - https://labs.cloudsecurityalliance.org/research/csa-research-note-ai-vulnerability-disclosure-policy-reform/
+
+## Added 2026-11-15 (after issue review)
+| GCVE BCP-05-X-01 v1.2 (2026-06-14) | AI provenance for record creation/enrichment | No discovery scope; we extend it |
+| Pilot issue #1 (RWG) | Requests measurable pilot metrics | Unanswered; our scorecard answers it |
+- https://gcve.eu/bcp/extension/gcve-bcp-05-x-01/
+- https://github.com/CVEProject/frontier-ai-researcher-cnas-pilot/issues/1
+- https://github.com/CVEProject/cve-schema/issues/451
