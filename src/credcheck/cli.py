@@ -156,3 +156,29 @@ def ingest_osv_details(
         {"source": "osv-details", "out": str(out), "sha256": manifest.file_sha256(out), **stats}
     )
     print(stats)
+
+
+coding_app = typer.Typer(no_args_is_help=True, help="Coding sample, evidence packets, coding.")
+app.add_typer(coding_app, name="coding")
+
+
+@coding_app.command("sample")
+def coding_sample(
+    out: Annotated[Path, typer.Option(help="sample CSV")] = Path("labels/sample_v1.csv"),
+    cal: Annotated[Path, typer.Option(help="calibration CSV")] = Path("labels/calibration_v1.csv"),
+) -> None:
+    """Draw the stratified, seed-fixed coding sample + reliability and calibration sets."""
+    from credcheck.coding import sample
+
+    stats = sample.draw(Path("data/interim"), out, cal)
+    manifest.append(
+        {
+            "source": "coding.sample",
+            "seed": sample.SEED,
+            "plan": sample.PLAN,
+            "sample_sha256": manifest.file_sha256(out),
+            "calibration_sha256": manifest.file_sha256(cal),
+            **stats,
+        }
+    )
+    print(stats)

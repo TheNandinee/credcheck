@@ -1,0 +1,16 @@
+cve_id,stratum,berkeley_rule,substratum
+CVE-2026-125249,S2,false,S2o
+CVE-2026-125255,S2,false,S2o
+CVE-2026-116323,S2,false,S2o
+CVE-2026-74938,S2,false,S2o
+CVE-2026-109715,S2,false,S2o
+CVE-2026-77226,S2,false,S2o
+CVE-2026-79611,S2,false,S2o
+CVE-2026-74937,S2,false,S2o
+CVE-2026-25556,S2,false,S2o
+CVE-2026-80971,S2,false,S2o
+CVE-2026-46102,S4,false,S4o
+CVE-2026-46354,S4,false,S4o
+CVE-2026-2757,S4,false,S4o
+CVE-2026-68433,S4,false,S4o
+CVE-2026-1895,S4,false,S4o
