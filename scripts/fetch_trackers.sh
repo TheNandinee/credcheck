@@ -26,12 +26,17 @@ fetch stingrai  "https://www.stingrai.io/blog/verify-ai-vulnerability-discovery-
 fetch vulncheck "https://www.vulncheck.com/blog/anthropic-glasswing-november-update"           "$D-glasswing-nov.html"
 fetch berkeley  "https://vuln.cs.berkeley.edu/"                                                "$D-index.html"
 
-# AISLE: paginated; stop at the first page with no CVE IDs (hard cap 40)
-for p in $(seq 1 40); do
+# AISLE: paginated; stop when a page adds no new CVE IDs (hard cap 300)
+rm -f "$R"/aisle/*.html
+seen=$(mktemp); page=$(mktemp)
+for p in $(seq 1 300); do
   out="$D-cve-discoveries-p$p.html"
   fetch aisle "https://aisle.com/cve-discoveries?page=$p" "$out" || break
-  grep -qE 'CVE-[0-9]{4}-[0-9]{4,}' "$R/aisle/$out" || { rm "$R/aisle/$out"; break; }
+  grep -oE 'CVE-[0-9]{4}-[0-9]{4,7}' "$R/aisle/$out" | sort -u > "$page"
+  if [ "$(comm -23 "$page" "$seen" | wc -l)" -eq 0 ]; then rm "$R/aisle/$out"; break; fi
+  sort -u "$page" "$seen" -o "$seen"
 done
+echo "aisle pages kept: $(ls "$R"/aisle/*.html | wc -l)"
 
 # Repo trackers (only the relevant subtree is copied into the tracker dir)
 clone securin      "https://github.com/securin-public/frontier-ai-cve-tracker"

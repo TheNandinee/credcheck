@@ -9,3 +9,11 @@
   differs across page snapshots (231 / 261 / 287 in HoF-Bench) -> claims ledger row.
 - Codebook edge case: AISLE curl CVEs presented as AI discoveries but "reported and disclosed
   by Joshua Rogers of the AISLE Research Team" (named human) -> code claimed vs supported.
+
+## Corrections (2026-11-15, after diagnostics)
+- AISLE /cve-discoveries embeds the full list on page 1; ?page=N returns identical content.
+  Fetch loop now stops when a page adds no new IDs. AISLE tracker = 664 distinct CVEs.
+- Stingrai CVEs absent from CVE List V5: depthfirst FFmpeg cluster CVE-2026-39210..39218
+  (+ controls 39209, 39219). Announced early Aug 2026; still no published record at snapshot.
+  -> claims ledger: "announced IDs without published records".
+- Berkeley map is a client-side React app; data source to be located in its JS bundle.
