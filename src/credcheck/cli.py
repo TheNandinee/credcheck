@@ -87,3 +87,19 @@ def ingest_osv(
         }
     )
     print(stats)
+
+
+@ingest_app.command("trackers")
+def ingest_trackers(
+    root: Annotated[Path, typer.Option(help="archived trackers")] = Path("data/raw/trackers"),
+    out: Annotated[Path, typer.Option(help="output parquet")] = Path(
+        "data/interim/trackers/tracker_cves.parquet"
+    ),
+) -> None:
+    """Extract CVE IDs + snippets from archived tracker pages/repos; log hashes to manifest."""
+    from credcheck.ingest import trackers
+
+    stats = trackers.ingest(root, out)
+    commits = {p.stem: p.read_text().strip() for p in (root / "_repos").glob("*.commit")}
+    manifest.append({"source": "trackers", "out": str(out), "repo_commits": commits, **stats})
+    print({k: v for k, v in stats.items() if k != "files"})
