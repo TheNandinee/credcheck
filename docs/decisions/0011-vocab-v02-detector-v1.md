@@ -23,3 +23,12 @@
 - assisted_by_trailer = 0; AGENT:MODEL tool credits = 2 (SUSE). Rare; still coded separately.
 - Per-tracker recall (any): tecunningham-osv 0.94, securin 0.69, aisle 0.67, berkeley 0.43,
   stingrai 0.27.
+
+## FROZEN: detection v1 (with osv_details), tag detect-v1
+- OSV details scoped: 91,520 rows / 64,109 CVEs.
+- 2,991 candidates (2,968 in window); own_detected 1,824; strong 1,531; tracker_only 1,167.
+- Recall vs tracker union (2,440 in window): any 0.530, strong 0.447; novel strong 439;
+  osv_details contributed 179. Per tracker (any): tecunningham-osv 0.939, securin 0.711,
+  aisle 0.675, berkeley 0.465, stingrai 0.273.
+- Description-signal context sample: all true positives (kernel "Discovered by XBOW, triaged by
+  <human>", "Found by ZeroPath", "reported by Claude Mythos", ASF "found using Claude agents").
