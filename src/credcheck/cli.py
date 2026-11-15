@@ -133,3 +133,26 @@ def detect_candidates(
         }
     )
     print(stats)
+
+
+@ingest_app.command("osv-details")
+def ingest_osv_details(
+    zip_path: Annotated[Path, typer.Option(help="OSV all.zip")] = Path("data/raw/osv/all.zip"),
+    out: Annotated[Path, typer.Option(help="output parquet")] = Path(
+        "data/interim/osv/details_scoped.parquet"
+    ),
+    since: Annotated[str, typer.Option(help="CVE published on/after")] = "2024-07-01",
+) -> None:
+    """Extract OSV `details` text for in-scope CVEs and all tracker CVEs."""
+    import polars as pl
+
+    from credcheck.ingest import osv
+
+    recs = pl.read_parquet("data/interim/cvelist/records.parquet")
+    scope = set(recs.filter(pl.col("date_published") >= since)["cve_id"].to_list())
+    trk = set(pl.read_parquet("data/interim/trackers/tracker_cves.parquet")["cve_id"].to_list())
+    stats = osv.extract_details(zip_path, scope | trk, out)
+    manifest.append(
+        {"source": "osv-details", "out": str(out), "sha256": manifest.file_sha256(out), **stats}
+    )
+    print(stats)

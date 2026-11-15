@@ -121,3 +121,25 @@ def ingest(zip_path: Path, out_dir: Path, chunk: int = 50_000) -> dict[str, Any]
                 flush()
     flush()
     return {"files_seen": state["files"], "n_errors": state["errors"], **counts}
+
+
+def extract_details(zip_path: Path, cve_ids: set[str], out_path: Path) -> dict[str, int]:
+    """Keep OSV free-text `details` only for records aliasing a target CVE."""
+    rows: list[dict[str, str]] = []
+    with zipfile.ZipFile(zip_path) as z:
+        for name in z.namelist():
+            if not name.endswith(".json"):
+                continue
+            try:
+                rec = json.loads(z.read(name))
+            except (json.JSONDecodeError, UnicodeDecodeError):
+                continue
+            details = rec.get("details")
+            ids = {str(a).upper() for a in [rec.get("id"), *(rec.get("aliases") or [])]}
+            for cve in sorted(ids & cve_ids) if details else []:
+                rows.append({"osv_id": rec.get("id"), "cve_id": cve, "details": details})
+    schema = {"osv_id": pl.Utf8, "cve_id": pl.Utf8, "details": pl.Utf8}
+    df = pl.DataFrame(rows, schema=schema)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    df.write_parquet(out_path)
+    return {"rows": df.height, "cves": df["cve_id"].n_unique()}

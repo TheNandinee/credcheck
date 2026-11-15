@@ -15,3 +15,11 @@
 ## Codebook edge cases logged
 - Xint Code: Berkeley lists as AI org; Stingrai reads Redis CVE-2026-23479 credit as humans.
 - `tool` credits in AGENT:MODEL format (e.g. "Claude:claude-opus-4-6") may be patch assistance.
+
+## v1 results (before/after OSV details)
+- Without osv_details: recall_any 0.502, recall_strong 0.419, novel_strong 372; description 47
+  (was 282 in v0). All sampled description-only hits are Linux kernel CVEs (commit-message
+  trailers naming XBOW / ZeroPath / Claude) -> kernel descriptions are an attribution channel.
+- assisted_by_trailer = 0; AGENT:MODEL tool credits = 2 (SUSE). Rare; still coded separately.
+- Per-tracker recall (any): tecunningham-osv 0.94, securin 0.69, aisle 0.67, berkeley 0.43,
+  stingrai 0.27.
