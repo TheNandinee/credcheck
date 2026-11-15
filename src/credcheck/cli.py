@@ -64,3 +64,26 @@ def ingest_cvelist(
             }
         )
     print(stats)
+
+
+@ingest_app.command("osv")
+def ingest_osv(
+    zip_path: Annotated[Path, typer.Option(help="OSV all.zip")] = Path("data/raw/osv/all.zip"),
+    out: Annotated[Path, typer.Option(help="output directory")] = Path("data/interim/osv"),
+) -> None:
+    """Flatten the OSV dump into records/aliases/credits/fix_events/refs Parquet parts."""
+    from credcheck.ingest import osv
+
+    headers = zip_path.with_suffix(".zip.headers")
+    stats = osv.ingest(zip_path, out)
+    manifest.append(
+        {
+            "source": "osv-all.zip",
+            "input_path": str(zip_path),
+            "input_sha256": manifest.file_sha256(zip_path),
+            "input_headers": headers.read_text() if headers.exists() else None,
+            "out_dir": str(out),
+            **stats,
+        }
+    )
+    print(stats)
