@@ -1,0 +1,2 @@
+{"path": "data/interim/cvelist/records.parquet", "recorded_at": "2026-11-15T13:22:13.711738+00:00", "rows": 425790, "sha256": "48a14cb92b1d3a1eab3d9176cc5a705bf6cabd3ad3f76c8bbdd75b2a965929e3", "source": "cvelistV5", "upstream_commit": "d643f7b773aa62a4640349b236e67e94e679ebaa"}
+{"path": "data/interim/cvelist/credits.parquet", "recorded_at": "2026-11-15T13:22:13.712963+00:00", "rows": 123203, "sha256": "be55617ec2277a514abec366392081b33a74093e95e294fdcc2527702bb733f7", "source": "cvelistV5", "upstream_commit": "d643f7b773aa62a4640349b236e67e94e679ebaa"}
