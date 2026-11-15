@@ -182,3 +182,33 @@ def coding_sample(
         }
     )
     print(stats)
+
+
+@coding_app.command("packets")
+def coding_packets(
+    out: Annotated[Path, typer.Option(help="packet dir")] = Path("data/interim/packets"),
+) -> None:
+    """Build one evidence packet per CVE in the sample and calibration sets."""
+    from credcheck.coding import packets
+
+    stats = packets.build(
+        Path("data/interim"),
+        [Path("labels/sample_v1.csv"), Path("labels/calibration_v1.csv")],
+        out,
+        Path("data/raw/trackers/_berkeley_details"),
+    )
+    print(stats)
+
+
+@coding_app.command("code")
+def coding_code(
+    coder: Annotated[str, typer.Option(help="coder id, e.g. A or B")],
+    set_name: Annotated[
+        str, typer.Option("--set", help="calibration|sample|reliability|retest")
+    ] = "calibration",
+    packets_dir: Annotated[Path, typer.Option(help="packet dir")] = Path("data/interim/packets"),
+) -> None:
+    """Code records one by one. Ctrl-C to stop; re-run to resume."""
+    from credcheck.coding import form
+
+    form.run(coder, set_name, packets_dir)
