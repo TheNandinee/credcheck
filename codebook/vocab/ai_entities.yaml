@@ -1,0 +1,60 @@
+# AI vulnerability-discovery entities. Curated by hand; log every change in docs/decisions.
+# ambiguous: true -> weak alone (common word, person's name, AI *product*, or a firm that also
+#                    does human research). kind: supporting -> counted ONLY in credits.
+version: "0.2"
+pilot_cnas: [Anthropic, OAI]
+domains: [aisle.com, depthfirst.com, xbow.com, red.anthropic.com, zast.ai, bugbunny.ai, calif.io,
+          gecko.security, hacktron.ai, zeropath.com, pwn.ai]
+entities:
+  # Frontier labs and their systems
+  - {name: Anthropic, kind: organization, patterns: ['anthropic']}
+  - {name: Claude, kind: model, ambiguous: true, patterns: ['claude']}
+  - {name: Claude Security, kind: agent_system, patterns: ['claude security(?: scans)?']}
+  - {name: Claude Code, kind: agent_system, ambiguous: true, patterns: ['claude code']}
+  - {name: Claude model, kind: model, patterns: ['claude[ :-]?(?:opus|sonnet|haiku|mythos)', 'claude-(?:opus|sonnet|haiku)-[\d-]+']}
+  - {name: Mythos, kind: model, patterns: ['mythos']}
+  - {name: OpenAI, kind: organization, patterns: ['openai']}
+  - {name: Codex Security, kind: agent_system, patterns: ['codex security']}
+  - {name: Codex, kind: agent_system, ambiguous: true, patterns: ['codex']}
+  - {name: GPT model, kind: model, patterns: ['gpt-\d(?:\.\d)?(?:-[a-z]+)*']}
+  - {name: Google Big Sleep, kind: agent_system, patterns: ['big ?sleep']}
+  - {name: Gemini, kind: model, ambiguous: true, patterns: ['gemini']}
+  - {name: Microsoft MDASH, kind: agent_system, patterns: ['mdash']}
+  - {name: GitHub Taskflow Agent, kind: agent_system, patterns: ['taskflow agent']}
+  # AI-native security vendors
+  - {name: AISLE, kind: organization, patterns: ['aisle research(?: team)?', 'aisle\.com', 'aisle analyzer']}
+  - {name: AISLE (bare), kind: organization, ambiguous: true, patterns: ['aisle']}
+  - {name: XBOW, kind: agent_system, patterns: ['xbow']}
+  - {name: depthfirst, kind: organization, patterns: ['depth ?first']}
+  - {name: ZAST.AI, kind: organization, patterns: ['zast\.ai', 'zast']}
+  - {name: BugBunny.ai, kind: organization, patterns: ['bug ?bunny(?:\.ai)?']}
+  - {name: Hacktron AI, kind: organization, patterns: ['hacktron']}
+  - {name: ZeroPath, kind: organization, patterns: ['zeropath']}
+  - {name: pwn.ai, kind: organization, patterns: ['pwn\.ai']}
+  - {name: VulScribe/PwnML, kind: agent_system, patterns: ['vulscribe', 'pwnml']}
+  - {name: Xuanwu Atuin AI, kind: agent_system, patterns: ['atuin ai', 'xuanwu atuin']}
+  - {name: AntAISecurityLab, kind: organization, patterns: ['antaisecuritylab', 'ant ai security lab']}
+  - {name: AI-Infra-Guard, kind: agent_system, patterns: ['ai-infra-guard']}
+  - {name: Aether AI, kind: organization, patterns: ['aether ai']}
+  - {name: CodeAnt AI, kind: organization, patterns: ['codeant']}
+  - {name: SecMate, kind: organization, patterns: ['secmate']}
+  - {name: Antiproof, kind: organization, patterns: ['antiproof']}
+  - {name: Fermat Project, kind: organization, patterns: ['fermat project']}
+  - {name: Team Atlanta ATLANTIS, kind: agent_system, patterns: ['atlantis crs', 'team atlanta']}
+  - {name: Calif.io, kind: organization, patterns: ['calif\.io']}
+  - {name: Gecko Security, kind: organization, patterns: ['gecko security', 'gecko\.security']}
+  - {name: ProjectDiscovery Neo, kind: agent_system, patterns: ['neo ai engineer']}
+  # Ambiguous: firms that also do human research, or generic names
+  - {name: Xint Code, kind: organization, ambiguous: true, patterns: ['xint(?: code)?']}
+  - {name: Trend AESIR, kind: agent_system, ambiguous: true, patterns: ['[aæ]sir']}
+  - {name: Nebula Security, kind: organization, ambiguous: true, patterns: ['nebula security']}
+  - {name: Tencent Zhuque Lab, kind: organization, ambiguous: true, patterns: ['zhuque']}
+  - {name: Endor Labs, kind: organization, ambiguous: true, patterns: ['endor labs', 'endor ai']}
+  - {name: Horizon3.ai, kind: organization, ambiguous: true, patterns: ['horizon3']}
+  - {name: Terra Security, kind: organization, ambiguous: true, patterns: ['terra security']}
+  - {name: Fluid Attacks, kind: organization, ambiguous: true, patterns: ['fluid attacks']}
+  - {name: Cantina, kind: organization, ambiguous: true, patterns: ['cantina']}
+  - {name: Miggo, kind: organization, ambiguous: true, patterns: ['miggo']}
+  # Generic phrases: credits only
+  - {name: Generic AI phrase, kind: supporting, ambiguous: true,
+     patterns: ['ai[- ]assisted', 'ai[- ]powered', 'llm', 'large language model', 'autonomous (?:agent|ai)']}

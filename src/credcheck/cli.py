@@ -103,3 +103,33 @@ def ingest_trackers(
     commits = {p.stem: p.read_text().strip() for p in (root / "_repos").glob("*.commit")}
     manifest.append({"source": "trackers", "out": str(out), "repo_commits": commits, **stats})
     print({k: v for k, v in stats.items() if k != "files"})
+
+
+detect_app = typer.Typer(no_args_is_help=True, help="Assemble AI-linked CVE candidates.")
+app.add_typer(detect_app, name="detect")
+
+
+@detect_app.command("candidates")
+def detect_candidates(
+    vocab: Annotated[Path, typer.Option(help="entity vocabulary")] = Path(
+        "codebook/vocab/ai_entities.yaml"
+    ),
+    out: Annotated[Path, typer.Option(help="output parquet")] = Path(
+        "data/interim/candidates/candidates_v0.parquet"
+    ),
+) -> None:
+    """Combine credit/description/reference/OSV/pilot/tracker signals into candidates."""
+    from credcheck.detect import candidates
+
+    stats = candidates.build(vocab, Path("data/interim"), out)
+    manifest.append(
+        {
+            "source": "detect.candidates",
+            "vocab": str(vocab),
+            "vocab_sha256": manifest.file_sha256(vocab),
+            "out": str(out),
+            "sha256": manifest.file_sha256(out),
+            **stats,
+        }
+    )
+    print(stats)
