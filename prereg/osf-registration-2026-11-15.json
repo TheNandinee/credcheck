@@ -1,9 +1,541 @@
 {
-  "errors": [
-    {
-      "detail": "User provided an invalid OAuth2 access token"
+  "data": {
+    "id": "3r9jd",
+    "type": "registrations",
+    "attributes": {
+      "title": "CredCheck: Attribution Validity, Fix Durability and Claim Reconciliation for AI-Credited CVEs",
+      "description": "CVE records have no standard way to say whether an AI system found a vulnerability, and public counts of \"AI-discovered\" CVEs disagree by an order of magnitude. This study (1) builds an open, codebook-based dataset that labels each AI-linked CVE with an attribution class (autonomous, AI-assisted, hybrid, unsupported, insufficient evidence) and the strongest available evidence level, with inter-rater reliability reported; (2) tests in a pre-registered matched-cohort design whether fixes for AI-credited CVEs are reverted, followed by incomplete-fix advisories, or bypassed within 90 days more often than fixes for human-credited CVEs in the same repositories and time window; and (3) reconciles public vendor claims, including published SHA3-224 commitments, against public records. Outputs: an open dataset, codebook, CLI tool and a proposed machine-readable credit convention for the CVE Program.",
+      "category": "project",
+      "custom_citation": "",
+      "date_created": "2026-11-15T12:58:09.559858",
+      "date_modified": "2026-11-15T12:41:21.975581",
+      "registration": true,
+      "preprint": false,
+      "fork": false,
+      "collection": false,
+      "tags": [
+        "AI security",
+        "attribution",
+        "CVE",
+        "patch durability",
+        "preregistration",
+        "secondary data",
+        "vulnerability disclosure"
+      ],
+      "access_requests_enabled": false,
+      "node_license": {
+        "copyright_holders": [],
+        "year": ""
+      },
+      "current_user_can_comment": true,
+      "current_user_permissions": [
+        "admin",
+        "write",
+        "read"
+      ],
+      "current_user_is_contributor": true,
+      "current_user_is_contributor_or_group_member": true,
+      "wiki_enabled": true,
+      "public": false,
+      "ia_url": null,
+      "reviews_state": "initial",
+      "article_doi": null,
+      "pending_embargo_approval": true,
+      "pending_embargo_termination_approval": false,
+      "embargoed": false,
+      "pending_registration_approval": false,
+      "archiving": false,
+      "pending_withdrawal": false,
+      "withdrawn": false,
+      "has_project": true,
+      "date_registered": "2026-11-15T12:58:09.545669",
+      "date_withdrawn": null,
+      "embargo_end_date": "2027-06-30T00:00:00Z",
+      "withdrawal_justification": null,
+      "revision_state": "unapproved",
+      "has_data": false,
+      "has_analytic_code": false,
+      "has_materials": false,
+      "has_papers": false,
+      "has_supplements": false,
+      "registration_supplement": "Secondary Data Preregistration",
+      "registered_meta": {
+        "72-2": {
+          "extra": [],
+          "value": "RQ2 (confirmatory). H1: Among CVEs with a resolvable upstream fix commit, the 90-day composite fix-failure rate differs between AI-credited CVEs and matched human-credited CVEs (two-sided test).\n\nRQ1 (descriptive). Of CVEs publicly linked to AI discovery, what share are supported by primary evidence for each attribution class, and at what evidence level? Reliability is reported as Cohen's kappa per coded field.\n\nRQ3 (descriptive). For each public vendor claim of AI-discovered vulnerabilities: claimed count, number of resolvable CVE IDs, unresolvable IDs and duplicates/rediscoveries. For each SHA3-224 commitment published in Anthropic's Mythos Preview post: whether it was revealed, whether the revealed document's hash matches, which CVE(s) it maps to, and whether the reveal fell within the stated disclosure window.\n\nRQ4 (descriptive). Whether a proposed machine-readable credit convention can encode every observed case unambiguously.\n\nNo directional prediction is made for H1."
+        },
+        "72-4": {
+          "extra": [],
+          "value": "H1 (RQ2, confirmatory, non-directional): The 90-day composite fix-failure rate for AI-credited CVEs differs from that of matched human-credited CVEs in the same repository and time window (OR ≠ 1). Rationale: AI-credited findings arrive in higher volume and may be fixed faster with less review, which could raise failure rates; alternatively, they may be concentrated in well-maintained projects with strong review, which could lower them. Because plausible mechanisms point in both directions, no direction is predicted.\n\nRQ2b (exploratory, non-directional): The association in H1 differs between autonomous (A1) and AI-assisted (A2) discoveries. This is reported as exploratory and not tested confirmatorily.\n\nRQ1, RQ3 and RQ4 are descriptive and have no hypotheses; they will be reported as counts, proportions and inter-rater reliability statistics (Cohen's kappa per field, target &gt;= 0.6)."
+        },
+        "72-7": {
+          "extra": [],
+          "value": "CVE List V5 (github.com/CVEProject/cvelistV5); OSV (osv.dev full data dump); GitHub Security Advisories (GitHub REST/GraphQL API); NVD API 2.0; vendor and maintainer security advisories; public git repositories of affected projects; public AI-CVE trackers and vendor claim pages (Stingrai, Securin, Berkeley Agentic Vulnerability Coverage Map, AISLE Hall of Fame, Anthropic and OpenAI disclosures); Anthropic's Mythos Preview post containing SHA3-224 commitments."
+        },
+        "72-9": {
+          "extra": [],
+          "value": "The dataset is publicly available"
+        },
+        "72-14": {
+          "extra": [],
+          "value": "All sources are publicly available without restriction or login, except GitHub and NVD APIs, which require free API tokens. No private or embargoed data will be used."
+        },
+        "72-16": {
+          "extra": [],
+          "value": "Snapshot of CVE List V5 taken 2026-11-15 (shallow clone of main branch; commit hash recorded in the repository). Other sources will be snapshotted between 2026-11-16 and 2026-11-30, each with a SHA-256 manifest and retrieval timestamp."
+        },
+        "72-18": {
+          "extra": [],
+          "value": "CVE List V5: 2026-11-15. OSV, GHSA, NVD, vendor advisories, trackers and git repositories: between 2026-11-16 and 2026-11-30 (exact retrieval timestamps recorded in the snapshot manifest)."
+        },
+        "72-20": {
+          "extra": [],
+          "value": "Candidate AI-linked CVEs are identified by rules over the credits field, reference URLs and description text, with recall checked against the union of public trackers. Each candidate is manually coded with codebook v0.1: attribution class (A1 autonomous, A2 AI-assisted, A3 hybrid/unclear, A4 AI claim unsupported or contradicted, A5 insufficient evidence), evidence level (E5 machine-readable credit naming the AI system; E4 CNA/maintainer advisory text; E3 commit trailer or issue/report thread; E2 finder's first-party disclosure; E1 secondary sources only; E0 unresolvable or contradicted), and flags (duplicate/rediscovery, re-credited, record vs advisory inconsistency, reserved/rejected). Every label stores the source URL and an archived copy. The codebook is versioned and will be published with the dataset."
+        },
+        "72-22": {
+          "extra": [],
+          "value": ""
+        },
+        "72-24": {
+          "extra": [],
+          "value": "Codebook v0.1 will be written before any coding begins, based on the class and evidence definitions in this registration (A1-A5, E0-E5, flags). It will include decision rules and worked examples for each class. Revisions (maximum two) are made only on the 100-record reliability subset, before full coding, and are versioned in the public repository and published with the dataset."
+        },
+        "72-26": {
+          "extra": [],
+          "value": ""
+        },
+        "72-29": {
+          "extra": [],
+          "value": "Not applicable: observational study using existing records. No variables are manipulated."
+        },
+        "72-31": {
+          "extra": [],
+          "value": ""
+        },
+        "72-33": {
+          "extra": [],
+          "value": "OUTCOMES (RQ2), measured within 90 days of the fix commit's committer date:\n- O1 revert (binary): a commit reverting the fix (revert trailer or message naming the fix SHA).\n- O2 follow-up (binary): a CVE/GHSA whose description or references name the original CVE as an incomplete or insufficient fix, or whose fix touches the same function and whose text says incomplete, bypass or regression (manually verified).\n- O3 bypass advisory (binary): a vendor advisory stating the original fix was bypassed.\n- Primary outcome O (binary): O1 or O2 or O3. Coded 1/0.\n\nPREDICTOR (exposure):\n- AI-credited (binary): 1 = attribution class A1, A2 or A3 with evidence level &gt;= E2; 0 = human-credited CVE with no AI involvement at any evidence level.\n\nMATCHING COVARIATES (define matched sets; not entered as model terms):\n- Repository (exact match).\n- CVE publication date (within +/-6 months).\n- CVSS severity band (Low/Medium/High/Critical; exact match where available).\n- CWE top-level family (exact match where possible).\n\nDESCRIPTIVE VARIABLES (RQ1, RQ3, RQ4), all categorical:\n- Attribution class: A1 autonomous, A2 AI-assisted, A3 hybrid/unclear, A4 AI claim unsupported or contradicted, A5 insufficient evidence.\n- Evidence level (ordinal E0-E5): E5 machine-readable credit naming the AI system; E4 CNA/maintainer advisory text; E3 commit trailer or issue/report thread; E2 finder's first-party disclosure; E1 secondary sources only; E0 unresolvable or contradicted.\n- Flags (binary each): duplicate/rediscovery; re-credited after publication; record vs advisory inconsistency; reserved/rejected ID.\n- CNA, credit type used (finder/tool/other/none), vendor/AI system named.\n- Claims ledger: claimed count, resolvable IDs, unresolvable IDs, duplicates.\n- SHA3-224 commitments: revealed (Y/N), hash verified (Y/N), mapped CVE(s), reveal date vs stated window.\n\nNo scales or indices are constructed; no factor analysis is used."
+        },
+        "72-35": {
+          "extra": [],
+          "value": "Missing CVSS or CWE relaxes the corresponding matching criterion for that matched set; the number of relaxed matches is reported. CVEs whose fix cannot be resolved to a public commit are excluded from RQ2 and their count reported by exposure group, so differential missingness between AI-credited and human-credited records is visible. Missingness rates per variable will be reported once the snapshot is processed; none have been computed yet."
+        },
+        "72-37": {
+          "extra": [],
+          "value": "Unit: one CVE with its upstream fix commit(s) in a public git repository.\nIncluded in RQ2: CVEs with a resolvable fix commit dated 2025-01-01 to 2026-08-15; exposed records coded A1-A3 with evidence &gt;= E2; controls with no AI involvement at any evidence level.\nExcluded from RQ2: rejected CVE IDs; unresolvable fixes; A4 and A5 records (A4 and A5 are still reported in RQ1).\nExpected sample size: public trackers list roughly 200-1,000 AI-linked CVEs; after requiring a resolvable fix commit in the eligibility window we expect roughly 300-600 exposed records and up to three times as many matched controls. The exact number will be reported."
+        },
+        "72-39": {
+          "extra": [],
+          "value": "Not applicable: all outcomes are binary, so there are no statistical outliers to remove. Projects contributing an unusually large share of records are handled by the pre-specified sensitivity analysis excluding the vendor with the most records."
+        },
+        "72-41": {
+          "extra": [],
+          "value": "No sampling weights are available or used. The AI-credited set is a census of identifiable public records rather than a sample; controls are selected by matching."
+        },
+        "72-44": {
+          "extra": [],
+          "value": "None. No results from this study have been published or shared."
+        },
+        "72-46": {
+          "extra": [],
+          "value": "As of 2026-11-15 the author has downloaded a snapshot of CVE List V5 (91,354 record files with 2026 CVE IDs) and manually inspected the credit fields of two records (CVE-2025-59734, CVE-2026-4747) to test the tooling. The author has read published secondary analyses (Stingrai, VulnCheck, Securin, Terra Security, Sonatype, arXiv 2609.33099), which report aggregate figures but not the outcome variables for the matched cohorts defined here. No fix commits, revert histories, follow-up advisories or any outcome variable for RQ2 have been extracted or viewed. Attribution labels will be frozen and git-tagged (labels-v1.0) before any outcome-extraction code is run on exposed or control records."
+        },
+        "72-49": {
+          "extra": [],
+          "value": "Primary: conditional logistic regression of the composite outcome O on the exposure (AI-credited vs human-credited), conditioned on matched set (strata = matched sets of 1 exposed + up to 3 controls). Report the odds ratio with 95% CI. If total events &lt; 20, exact conditional logistic regression is the primary analysis instead. Secondary (descriptive, not confirmatory): the same model fitted separately for O1, O2 and O3. Implementation: Python (statsmodels ConditionalLogit; exact test via permutation within matched sets if needed). Code will be published with the dataset."
+        },
+        "72-51": {
+          "extra": [],
+          "value": "Effect size is reported as the conditional odds ratio with 95% CI for the composite outcome. No minimum effect of interest is assumed; given the expected low base rate (~2%), the study is powered only for large effects (OR &gt;= ~2.5), and the CI will be interpreted accordingly."
+        },
+        "72-53": {
+          "extra": [],
+          "value": "With an expected base rate of ~2% and ~500 exposed records matched 1:3, only large effects (OR &gt;= ~2.5) are detectable."
+        },
+        "72-55": {
+          "extra": [],
+          "value": "alpha = 0.05, two-sided. H1 is the only confirmatory test; no correction is applied to it. All other analyses are labelled exploratory."
+        },
+        "72-57": {
+          "extra": [],
+          "value": "If conditional logistic regression fails to converge or the outcome is perfectly separated, exact conditional logistic regression (or a within-matched-set permutation test) is used instead and reported as primary. If fewer than 5 events occur in total, no model is fitted; counts and an exact confidence interval for the difference in proportions are reported."
+        },
+        "72-59": {
+          "extra": [],
+          "value": "Reliability: 100 records double-coded by an independent second coder (Cohen's kappa per field, target &gt;= 0.6), plus blind test-retest by the primary coder after &gt;= 14 days; at most two codebook revisions, made only on the reliability subset. Robustness: sensitivity analyses (a)-(d) listed under exploratory analysis."
+        },
+        "72-61": {
+          "extra": [],
+          "value": "Sensitivity analyses: (a) evidence &gt;= E4 only; (b) A1 only; (c) excluding the vendor with the most records; (d) 180-day outcome window. Exploratory: comparison of A1 vs A2 (RQ2b). All are labelled exploratory. Any deviation from this plan will be logged with date and reason and reported."
+        }
+      },
+      "registration_responses": {
+        "72-2": "RQ2 (confirmatory). H1: Among CVEs with a resolvable upstream fix commit, the 90-day composite fix-failure rate differs between AI-credited CVEs and matched human-credited CVEs (two-sided test).\n\nRQ1 (descriptive). Of CVEs publicly linked to AI discovery, what share are supported by primary evidence for each attribution class, and at what evidence level? Reliability is reported as Cohen's kappa per coded field.\n\nRQ3 (descriptive). For each public vendor claim of AI-discovered vulnerabilities: claimed count, number of resolvable CVE IDs, unresolvable IDs and duplicates/rediscoveries. For each SHA3-224 commitment published in Anthropic's Mythos Preview post: whether it was revealed, whether the revealed document's hash matches, which CVE(s) it maps to, and whether the reveal fell within the stated disclosure window.\n\nRQ4 (descriptive). Whether a proposed machine-readable credit convention can encode every observed case unambiguously.\n\nNo directional prediction is made for H1.",
+        "72-4": "H1 (RQ2, confirmatory, non-directional): The 90-day composite fix-failure rate for AI-credited CVEs differs from that of matched human-credited CVEs in the same repository and time window (OR ≠ 1). Rationale: AI-credited findings arrive in higher volume and may be fixed faster with less review, which could raise failure rates; alternatively, they may be concentrated in well-maintained projects with strong review, which could lower them. Because plausible mechanisms point in both directions, no direction is predicted.\n\nRQ2b (exploratory, non-directional): The association in H1 differs between autonomous (A1) and AI-assisted (A2) discoveries. This is reported as exploratory and not tested confirmatorily.\n\nRQ1, RQ3 and RQ4 are descriptive and have no hypotheses; they will be reported as counts, proportions and inter-rater reliability statistics (Cohen's kappa per field, target &gt;= 0.6).",
+        "72-7": "CVE List V5 (github.com/CVEProject/cvelistV5); OSV (osv.dev full data dump); GitHub Security Advisories (GitHub REST/GraphQL API); NVD API 2.0; vendor and maintainer security advisories; public git repositories of affected projects; public AI-CVE trackers and vendor claim pages (Stingrai, Securin, Berkeley Agentic Vulnerability Coverage Map, AISLE Hall of Fame, Anthropic and OpenAI disclosures); Anthropic's Mythos Preview post containing SHA3-224 commitments.",
+        "72-9": "The dataset is publicly available",
+        "72-14": "All sources are publicly available without restriction or login, except GitHub and NVD APIs, which require free API tokens. No private or embargoed data will be used.",
+        "72-16": "Snapshot of CVE List V5 taken 2026-11-15 (shallow clone of main branch; commit hash recorded in the repository). Other sources will be snapshotted between 2026-11-16 and 2026-11-30, each with a SHA-256 manifest and retrieval timestamp.",
+        "72-18": "CVE List V5: 2026-11-15. OSV, GHSA, NVD, vendor advisories, trackers and git repositories: between 2026-11-16 and 2026-11-30 (exact retrieval timestamps recorded in the snapshot manifest).",
+        "72-20": "Candidate AI-linked CVEs are identified by rules over the credits field, reference URLs and description text, with recall checked against the union of public trackers. Each candidate is manually coded with codebook v0.1: attribution class (A1 autonomous, A2 AI-assisted, A3 hybrid/unclear, A4 AI claim unsupported or contradicted, A5 insufficient evidence), evidence level (E5 machine-readable credit naming the AI system; E4 CNA/maintainer advisory text; E3 commit trailer or issue/report thread; E2 finder's first-party disclosure; E1 secondary sources only; E0 unresolvable or contradicted), and flags (duplicate/rediscovery, re-credited, record vs advisory inconsistency, reserved/rejected). Every label stores the source URL and an archived copy. The codebook is versioned and will be published with the dataset.",
+        "72-22": [],
+        "72-24": "Codebook v0.1 will be written before any coding begins, based on the class and evidence definitions in this registration (A1-A5, E0-E5, flags). It will include decision rules and worked examples for each class. Revisions (maximum two) are made only on the 100-record reliability subset, before full coding, and are versioned in the public repository and published with the dataset.",
+        "72-26": [],
+        "72-29": "Not applicable: observational study using existing records. No variables are manipulated.",
+        "72-31": [],
+        "72-33": "OUTCOMES (RQ2), measured within 90 days of the fix commit's committer date:\n- O1 revert (binary): a commit reverting the fix (revert trailer or message naming the fix SHA).\n- O2 follow-up (binary): a CVE/GHSA whose description or references name the original CVE as an incomplete or insufficient fix, or whose fix touches the same function and whose text says incomplete, bypass or regression (manually verified).\n- O3 bypass advisory (binary): a vendor advisory stating the original fix was bypassed.\n- Primary outcome O (binary): O1 or O2 or O3. Coded 1/0.\n\nPREDICTOR (exposure):\n- AI-credited (binary): 1 = attribution class A1, A2 or A3 with evidence level &gt;= E2; 0 = human-credited CVE with no AI involvement at any evidence level.\n\nMATCHING COVARIATES (define matched sets; not entered as model terms):\n- Repository (exact match).\n- CVE publication date (within +/-6 months).\n- CVSS severity band (Low/Medium/High/Critical; exact match where available).\n- CWE top-level family (exact match where possible).\n\nDESCRIPTIVE VARIABLES (RQ1, RQ3, RQ4), all categorical:\n- Attribution class: A1 autonomous, A2 AI-assisted, A3 hybrid/unclear, A4 AI claim unsupported or contradicted, A5 insufficient evidence.\n- Evidence level (ordinal E0-E5): E5 machine-readable credit naming the AI system; E4 CNA/maintainer advisory text; E3 commit trailer or issue/report thread; E2 finder's first-party disclosure; E1 secondary sources only; E0 unresolvable or contradicted.\n- Flags (binary each): duplicate/rediscovery; re-credited after publication; record vs advisory inconsistency; reserved/rejected ID.\n- CNA, credit type used (finder/tool/other/none), vendor/AI system named.\n- Claims ledger: claimed count, resolvable IDs, unresolvable IDs, duplicates.\n- SHA3-224 commitments: revealed (Y/N), hash verified (Y/N), mapped CVE(s), reveal date vs stated window.\n\nNo scales or indices are constructed; no factor analysis is used.",
+        "72-35": "Missing CVSS or CWE relaxes the corresponding matching criterion for that matched set; the number of relaxed matches is reported. CVEs whose fix cannot be resolved to a public commit are excluded from RQ2 and their count reported by exposure group, so differential missingness between AI-credited and human-credited records is visible. Missingness rates per variable will be reported once the snapshot is processed; none have been computed yet.",
+        "72-37": "Unit: one CVE with its upstream fix commit(s) in a public git repository.\nIncluded in RQ2: CVEs with a resolvable fix commit dated 2025-01-01 to 2026-08-15; exposed records coded A1-A3 with evidence &gt;= E2; controls with no AI involvement at any evidence level.\nExcluded from RQ2: rejected CVE IDs; unresolvable fixes; A4 and A5 records (A4 and A5 are still reported in RQ1).\nExpected sample size: public trackers list roughly 200-1,000 AI-linked CVEs; after requiring a resolvable fix commit in the eligibility window we expect roughly 300-600 exposed records and up to three times as many matched controls. The exact number will be reported.",
+        "72-39": "Not applicable: all outcomes are binary, so there are no statistical outliers to remove. Projects contributing an unusually large share of records are handled by the pre-specified sensitivity analysis excluding the vendor with the most records.",
+        "72-41": "No sampling weights are available or used. The AI-credited set is a census of identifiable public records rather than a sample; controls are selected by matching.",
+        "72-44": "None. No results from this study have been published or shared.",
+        "72-46": "As of 2026-11-15 the author has downloaded a snapshot of CVE List V5 (91,354 record files with 2026 CVE IDs) and manually inspected the credit fields of two records (CVE-2025-59734, CVE-2026-4747) to test the tooling. The author has read published secondary analyses (Stingrai, VulnCheck, Securin, Terra Security, Sonatype, arXiv 2609.33099), which report aggregate figures but not the outcome variables for the matched cohorts defined here. No fix commits, revert histories, follow-up advisories or any outcome variable for RQ2 have been extracted or viewed. Attribution labels will be frozen and git-tagged (labels-v1.0) before any outcome-extraction code is run on exposed or control records.",
+        "72-49": "Primary: conditional logistic regression of the composite outcome O on the exposure (AI-credited vs human-credited), conditioned on matched set (strata = matched sets of 1 exposed + up to 3 controls). Report the odds ratio with 95% CI. If total events &lt; 20, exact conditional logistic regression is the primary analysis instead. Secondary (descriptive, not confirmatory): the same model fitted separately for O1, O2 and O3. Implementation: Python (statsmodels ConditionalLogit; exact test via permutation within matched sets if needed). Code will be published with the dataset.",
+        "72-51": "Effect size is reported as the conditional odds ratio with 95% CI for the composite outcome. No minimum effect of interest is assumed; given the expected low base rate (~2%), the study is powered only for large effects (OR &gt;= ~2.5), and the CI will be interpreted accordingly.",
+        "72-53": "With an expected base rate of ~2% and ~500 exposed records matched 1:3, only large effects (OR &gt;= ~2.5) are detectable.",
+        "72-55": "alpha = 0.05, two-sided. H1 is the only confirmatory test; no correction is applied to it. All other analyses are labelled exploratory.",
+        "72-57": "If conditional logistic regression fails to converge or the outcome is perfectly separated, exact conditional logistic regression (or a within-matched-set permutation test) is used instead and reported as primary. If fewer than 5 events occur in total, no model is fitted; counts and an exact confidence interval for the difference in proportions are reported.",
+        "72-59": "Reliability: 100 records double-coded by an independent second coder (Cohen's kappa per field, target &gt;= 0.6), plus blind test-retest by the primary coder after &gt;= 14 days; at most two codebook revisions, made only on the reliability subset. Robustness: sensitivity analyses (a)-(d) listed under exploratory analysis.",
+        "72-61": "Sensitivity analyses: (a) evidence &gt;= E4 only; (b) A1 only; (c) excluding the vendor with the most records; (d) 180-day outcome window. Exploratory: comparison of A1 vs A2 (RQ2b). All are labelled exploratory. Any deviation from this plan will be logged with date and reason and reported."
+      },
+      "provider_specific_metadata": [],
+      "subjects": [
+        [
+          {
+            "id": "584240d954be81056ceca9a1",
+            "text": "Physical Sciences and Mathematics"
+          },
+          {
+            "id": "584240da54be81056cecabbb",
+            "text": "Computer Sciences"
+          }
+        ]
+      ]
+    },
+    "relationships": {
+      "license": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/licenses/563c1cf88c5e4a3877f9e96a/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "563c1cf88c5e4a3877f9e96a",
+          "type": "licenses"
+        }
+      },
+      "children": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/children/",
+            "meta": {}
+          }
+        }
+      },
+      "collected_in": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/nodes/3r9jd/collections/",
+            "meta": {}
+          }
+        }
+      },
+      "comments": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/comments/?filter%5Btarget%5D=3r9jd",
+            "meta": {}
+          }
+        }
+      },
+      "contributors": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/contributors/",
+            "meta": {}
+          }
+        }
+      },
+      "bibliographic_contributors": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/bibliographic_contributors/",
+            "meta": {}
+          }
+        }
+      },
+      "implicit_contributors": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/implicit_contributors/",
+            "meta": {}
+          }
+        }
+      },
+      "files": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/files/",
+            "meta": {}
+          }
+        }
+      },
+      "wikis": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/wikis/",
+            "meta": {}
+          }
+        }
+      },
+      "forks": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/forks/",
+            "meta": {}
+          }
+        }
+      },
+      "node_links": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/node_links/",
+            "meta": {}
+          }
+        }
+      },
+      "linked_by_nodes": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/linked_by_nodes/",
+            "meta": {}
+          }
+        }
+      },
+      "linked_by_registrations": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/linked_by_registrations/",
+            "meta": {}
+          }
+        }
+      },
+      "identifiers": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/identifiers/",
+            "meta": {}
+          }
+        }
+      },
+      "affiliated_institutions": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/institutions/",
+            "meta": {}
+          },
+          "self": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/relationships/institutions/",
+            "meta": {}
+          }
+        }
+      },
+      "region": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/regions/us/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "us",
+          "type": "regions"
+        }
+      },
+      "root": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "3r9jd",
+          "type": "registrations"
+        }
+      },
+      "logs": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/logs/",
+            "meta": {}
+          }
+        }
+      },
+      "linked_nodes": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/linked_nodes/",
+            "meta": {}
+          },
+          "self": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/relationships/linked_nodes/",
+            "meta": {}
+          }
+        }
+      },
+      "linked_registrations": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/linked_registrations/",
+            "meta": {}
+          },
+          "self": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/relationships/linked_registrations/",
+            "meta": {}
+          }
+        }
+      },
+      "view_only_links": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/view_only_links/",
+            "meta": {}
+          }
+        }
+      },
+      "citation": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/citation/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "3r9jd",
+          "type": "citation"
+        }
+      },
+      "storage": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/nodes/3r9jd/storage/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "3r9jd",
+          "type": "node-storage"
+        }
+      },
+      "cedar_metadata_records": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/cedar_metadata_records/",
+            "meta": {}
+          }
+        }
+      },
+      "registered_by": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/users/ju9a8/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "ju9a8",
+          "type": "users"
+        }
+      },
+      "registered_from": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/nodes/qazru/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "qazru",
+          "type": "nodes"
+        }
+      },
+      "registration_schema": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/schemas/registrations/64775783798e08000a70407e/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "64775783798e08000a70407e",
+          "type": "registration-schemas"
+        }
+      },
+      "provider": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/providers/registrations/osf/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "osf",
+          "type": "registration-providers"
+        }
+      },
+      "review_actions": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/actions/",
+            "meta": {}
+          }
+        }
+      },
+      "requests": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/requests/",
+            "meta": {}
+          }
+        }
+      },
+      "schema_responses": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/schema_responses/",
+            "meta": {}
+          }
+        }
+      },
+      "original_response": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/schema_responses/6af9ac62487cc8dab6e1c166/",
+            "meta": {}
+          }
+        },
+        "data": {
+          "id": "6af9ac62487cc8dab6e1c166",
+          "type": "schema_responses"
+        }
+      },
+      "resources": {
+        "links": {
+          "related": {
+            "href": "https://api.osf.io/v2/registrations/3r9jd/resources/",
+            "meta": {}
+          }
+        }
+      }
+    },
+    "links": {
+      "html": "https://osf.io/3r9jd/",
+      "self": "https://api.osf.io/v2/registrations/3r9jd/",
+      "iri": "https://osf.io/3r9jd"
     }
-  ],
+  },
   "meta": {
     "version": "2.0"
   }
