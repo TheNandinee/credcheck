@@ -7,3 +7,4 @@
 - Observations logged for the paper: Mozilla ai-involved tag inconsistent across duplicate
   reports (2001637 vs 2014932); Nebula buglist = bare ~250-ID list (claims registry row);
   first lab-authored accepted fix seen (XBOW, CVE-2026-80971).
+- Coder-B kit: dist/credcheck-coding-kit-v0.2.1.zip, SHA-256 f98a020feb4b6db561188f4337aa5c40b0b36691cfca8101fa3020d53a706b57 (115 packets)
