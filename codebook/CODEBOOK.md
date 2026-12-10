@@ -1,4 +1,4 @@
-# CredCheck Codebook v0.2 (2026-11-15)
+# CredCheck Codebook v0.2.1 (2026-11-15)
 
 Unit of analysis: one CVE record. Coders work from the evidence packet, then open primary
 sources as needed. Time box: 8 minutes per record; stop early once claim and support are settled.
@@ -98,3 +98,26 @@ re-coding of affected records. Kappa is reported per codebook version.
 - F4 'none' vs 'unverifiable' clarified.
 - New flag ai_vendor_affiliation.
 - Anchor 10 (AISLE staff credit).
+
+## Changes in v0.2.1 (from calibration round 1, 2026-12-10)
+R1 AI-company credit: a credit naming an AI system/model -> F1 yes. A credit naming only an
+   AI COMPANY (frontier lab or AI-security vendor) for THIS CVE -> F1 yes, level unspecified.
+   A firm merely having "AI" in its name, with no source tying AI to this CVE -> F1 unclear.
+R2 Bare ID on an AI firm's list (no method, no wording): F1 unclear; F2 unspecified,
+   F3 finder_disclosure, F4 unverifiable, F5 E2.
+R3 'unverifiable' also applies when the only AI claim is a third-party tracker (S5) and
+   S1-S3 credit the claimant's staff (F5 E1).
+R4 New field F10b fix_follows_finder_proposal: yes (maintainer's fix implements the fix the
+   report proposed) | no | unknown.
+R5 New flag security_relevance_disputed: maintainer/vendor states it is not a security issue.
+R6 F12 = entities involved in DISCOVERY only. New F12b = entities involved in the FIX
+   (e.g. Assisted-by: Codex:GPT-5.4 -> F12b "Codex,GPT model", F9 assisted_patch).
+R7 Handles/pseudonyms: treat as affiliated only if the person's own public profile links the
+   handle to the employer; put that URL in F13. Otherwise note "affiliation unverified".
+R8 Vendor-tracker AI tags (e.g. Mozilla Bugzilla keyword ai-involved) = S3 evidence, E3,
+   level unspecified. A MISSING tag is never evidence against AI involvement.
+R9 Two independent finders (one AI-linked): code F2/F4 for the AI-linked finder; flag
+   duplicate_or_rediscovery.
+R10 "Discovered by <AI>, diagnosed/triaged by <human>" -> generated, F7 partial (anchor 11:
+    Xen XSA-518, CVE-2026-79611). Kernel commit text quoted in a CVE description -> F3
+    cve_record, F5 E3 (anchor 2 confirmed).

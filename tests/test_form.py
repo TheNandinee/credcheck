@@ -22,3 +22,13 @@ def test_no_ai_link_blanks_discovery_fields():
 def test_unverifiable_support_forces_independence_na():
     out = normalise({"F1_ai_linked": "yes", "F4_supported_level": "unverifiable"})
     assert out["F6_support_independent"] == "na"
+
+
+def test_v021_fields_present():
+    from pathlib import Path
+
+    from credcheck.coding import form
+
+    assert "security_relevance_disputed" in form.FLAGS
+    assert any(k == "F10b_fix_follows_proposal" for k, _, _ in form.FIX_FIELDS)
+    assert form.codebook_version(Path("codebook/CODEBOOK.md")) == "0.2.1"

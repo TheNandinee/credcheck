@@ -9,3 +9,4 @@ data/interim/
 data/snapshots/*.zip
 *.duckdb
 *.duckdb.wal
+dist/

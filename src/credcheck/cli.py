@@ -213,3 +213,56 @@ def coding_code(
     from credcheck.coding import form
 
     form.run(coder, set_name, packets_dir, redo)
+
+
+@coding_app.command("agreement")
+def coding_agreement(
+    a: Annotated[Path, typer.Option(help="coder A labels")],
+    b: Annotated[Path, typer.Option(help="coder B labels (or A's retest)")],
+    set_name: Annotated[str, typer.Option("--set", help="restrict to this set's IDs")] = "",
+    tag: Annotated[str, typer.Option(help="name for output files")] = "reliability",
+) -> None:
+    """Kappa (+CI, AC1, alpha) per field; writes a disagreement list for adjudication."""
+    from credcheck.coding import agreement, form
+
+    ids = form.load_set(set_name) if set_name else None
+    summary = agreement.compare_full(a, b, ids)
+    _, diffs = agreement.compare(a, b, ids)
+    Path("paper/tables").mkdir(parents=True, exist_ok=True)
+    Path("labels/adjudicated").mkdir(parents=True, exist_ok=True)
+    summary.write_csv(f"paper/tables/agreement_{tag}.csv")
+    diffs.write_csv(f"labels/adjudicated/disagreements_{tag}.csv")
+    print(summary)
+    print(f"{diffs.height} field-level disagreements -> labels/adjudicated/disagreements_{tag}.csv")
+
+
+@coding_app.command("qa")
+def coding_qa(
+    labels: Annotated[Path, typer.Option(help="label file")] = Path("labels/coder_A/sample.jsonl"),
+    sample_csv: Annotated[Path, typer.Option(help="sample CSV")] = Path("labels/sample_v1.csv"),
+) -> None:
+    """Coverage per stratum, impossible combinations, missing evidence, version mix."""
+    from credcheck.coding import qa
+
+    print(qa.check(labels, sample_csv))
+
+
+@coding_app.command("archive")
+def coding_archive(
+    out: Annotated[Path, typer.Option(help="archive CSV")] = Path("labels/evidence_archive.csv"),
+) -> None:
+    """Archive all F13 evidence URLs in the Wayback Machine (resumable)."""
+    from credcheck.coding import archive
+
+    print(archive.run(sorted(Path("labels").glob("coder_*/*.jsonl")), out, UA))
+
+
+@coding_app.command("adjudicate-list")
+def coding_adjudicate_list(
+    tag: Annotated[str, typer.Option(help="disagreement file tag")] = "reliability",
+) -> None:
+    """Print '--redo CVE ...' arguments for every CVE with a disagreement."""
+    import polars as pl
+
+    df = pl.read_csv(f"labels/adjudicated/disagreements_{tag}.csv")
+    typer.echo(" ".join(f"--redo {c}" for c in sorted(set(df["cve_id"].to_list()))))

@@ -26,6 +26,7 @@ FLAGS = {
     "automated_non_ai_tool",
     "kernel_trailer",
     "ai_vendor_affiliation",
+    "security_relevance_disputed",
 }
 # (key, prompt, choices); choices=None means free text
 DISCOVERY_FIELDS = [
@@ -44,6 +45,7 @@ DISCOVERY_FIELDS = [
 FIX_FIELDS = [
     ("F9_fix_ai", "F9 AI in fix", ["none", "assisted_patch", "ai_generated_patch", "unknown"]),
     ("F10_fix_author_is_finder_org", "F10 fix author = finder org", ["yes", "no", "unknown"]),
+    ("F10b_fix_follows_proposal", "F10b fix follows finder proposal", ["yes", "no", "unknown"]),
 ]
 SETS = {
     "calibration": ("labels/calibration_v1.csv", None),
@@ -54,7 +56,7 @@ SETS = {
 
 
 def codebook_version(path: Path = Path("codebook/CODEBOOK.md")) -> str:
-    m = re.search(r"v(\d+\.\d+)", path.read_text(encoding="utf-8").splitlines()[0])
+    m = re.search(r"v(\d+\.\d+(?:\.\d+)?)", path.read_text(encoding="utf-8").splitlines()[0])
     return m.group(1) if m else "unknown"
 
 
@@ -86,6 +88,8 @@ def load_set(name: str) -> list[str]:
         df = df.filter(pl.col(flag))
     if "order" in df.columns:
         df = df.sort("order")
+    if name == "sample" and "reliability" in df.columns:
+        df = df.sort("reliability", descending=True, maintain_order=True)
     return df["cve_id"].to_list()
 
 
@@ -109,7 +113,12 @@ def _ask_all(con: Console) -> dict[str, object]:
     ) is None:
         con.print(f"[red]Unknown flag. Allowed: {', '.join(sorted(FLAGS))}[/red]")
     labels["F11_flags"] = flags
-    labels["F12_entities"] = Prompt.ask("F12 entities (vocab names, comma-separated)", default="")
+    labels["F12_entities"] = Prompt.ask(
+        "F12 DISCOVERY entities (vocab names, comma-separated)", default=""
+    )
+    labels["F12b_fix_entities"] = Prompt.ask(
+        "F12b FIX entities (vocab names, blank = none)", default=""
+    )
     if labels["F1_ai_linked"] != "no":
         while (urls := parse_urls(Prompt.ask("F13 evidence URLs (space-separated)"))) is None:
             con.print("[red]Need >=1 URL starting with http(s)://[/red]")
