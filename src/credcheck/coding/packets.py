@@ -128,17 +128,21 @@ def build(interim: Path, id_files: list[Path], out_dir: Path, bk_dir: Path) -> d
         lines += ["Links: " + " · ".join(links), "", "## S1 CVE record"]
         if r:
             lines.append(f"**Title:** {r[4] or '—'}")
-            lines.append("**Credits:**")
+            lines.append("\n**Credits:**\n")
             lines += [f"- [{t}] {v}" for _, t, v in creds.get(cve, [])] or ["- (none)"]
-            lines += ["**Description:**", "", "> " + _trim(r[5], MAX_DESC).replace("\n", "\n> ")]
-            lines.append("**References:**")
+            lines += [
+                "\n**Description:**\n",
+                "",
+                "> " + _trim(r[5], MAX_DESC).replace("\n", "\n> "),
+            ]
+            lines.append("\n**References:**\n")
             lines += [f"- {u}  `{t}`" if t else f"- {u}" for u, t in zip(r[6] or [], r[7] or [])]
         lines += ["", "## OSV"]
         oc = [c for o in osv_ids for c in ocreds.get(o, [])]
-        lines.append("**OSV credits:**")
+        lines.append("\n**OSV credits:**\n")
         lines += [f"- [{t}] {n}" for _, t, n in oc] or ["- (none)"]
         fx = [f for o in osv_ids for f in fixes.get(o, [])]
-        lines.append("**Fix commits (OSV GIT `fixed`):**")
+        lines.append("\n**Fix commits (OSV GIT `fixed`):**\n")
         lines += [f"- {_commit_link(repo, sha)}" for _, repo, sha in fx] or ["- (none)"]
         for _, oid, text in details.get(cve, [])[:2]:
             lines += [

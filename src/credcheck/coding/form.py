@@ -25,6 +25,7 @@ FLAGS = {
     "disputed_or_rejected",
     "automated_non_ai_tool",
     "kernel_trailer",
+    "ai_vendor_affiliation",
 }
 # (key, prompt, choices); choices=None means free text
 DISCOVERY_FIELDS = [
@@ -119,7 +120,7 @@ def _ask_all(con: Console) -> dict[str, object]:
     return normalise(labels)
 
 
-def run(coder: str, set_name: str, packets_dir: Path) -> None:
+def run(coder: str, set_name: str, packets_dir: Path, redo: list[str] | None = None) -> None:
     con = Console()
     ids = load_set(set_name)
     out = Path(f"labels/coder_{coder}/{set_name}.jsonl")
@@ -129,7 +130,7 @@ def run(coder: str, set_name: str, packets_dir: Path) -> None:
         if out.exists()
         else set()
     )
-    todo = [c for c in ids if c not in done]
+    todo = redo or [c for c in ids if c not in done]
     version = codebook_version()
     con.print(f"[bold]{set_name}[/bold]: {len(done)} done, {len(todo)} to go (codebook v{version})")
     for i, cve in enumerate(todo, start=1):

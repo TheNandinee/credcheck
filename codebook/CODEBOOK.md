@@ -1,4 +1,4 @@
-# CredCheck Codebook v0.1 (2026-11-15)
+# CredCheck Codebook v0.2 (2026-11-15)
 
 Unit of analysis: one CVE record. Coders work from the evidence packet, then open primary
 sources as needed. Time box: 8 minutes per record; stop early once claim and support are settled.
@@ -36,7 +36,9 @@ F3 claim_source: cve_record | advisory | commit | finder_disclosure | secondary
 
 F4 supported_level: generated | augmented | assisted | unspecified | none | unverifiable
    What the strongest INDEPENDENT-OR-RECORD evidence (S1-S3) supports. S4 alone cannot raise
-   supported above "unverifiable". Use "none" if S1-S3 credit only humans and mention no AI.
+   supported above "unverifiable". Use "none" ONLY if S1-S3 credit a finder UNAFFILIATED with the AI claimant, or
+   explicitly deny AI involvement. Use "unverifiable" if the only AI claim is the finder's
+   own (S4) and S1-S3 credit the claimant's own staff/org without stating the method.
 
 F5 evidence_level of the F4 support: E5 | E4 | E3 | E2 | E1 | E0
    E5 CVE record credits name the AI system/vendor     E4 advisory text states AI involvement
@@ -59,7 +61,7 @@ F9 fix_ai_involvement: none | assisted_patch | ai_generated_patch | unknown
 
 F10 fix_author_is_finder_org: yes | no | unknown   (RWG scorecard: proposed-fix uptake)
 
-F11 flags (multi): duplicate_or_rediscovery | re_credited | record_advisory_inconsistent |
+F11 flags (multi): ai_vendor_affiliation | duplicate_or_rediscovery | re_credited | record_advisory_inconsistent |
     reserved_or_unpublished | disputed_or_rejected | automated_non_ai_tool | kernel_trailer
 F12 entities: organization / agent_system / model, normalised to codebook/vocab names
 F13 evidence_urls: >=1 required unless F1=no; each archived (Wayback) at coding time
@@ -85,6 +87,14 @@ Pre-registration exposure: A1 = generated, A2 = assisted, A3 = augmented or unsp
 8. Assisted-by: Claude:<model> trailer only -> F1 no, F9 assisted_patch.
 9. Credit "VulDB GitHub Commit Analyzer" -> F1 no, flag automated_non_ai_tool.
 
+10. Record credits "<human> (AISLE Research)"; only AISLE's own page claims AI discovery ->
+    F2 generated (finder_disclosure), F4 unverifiable, E2, flag ai_vendor_affiliation.
+
 ## Change control
 Any rule change -> new version file in codebook/versions/, entry in docs/decisions/, and
 re-coding of affected records. Kappa is reported per codebook version.
+
+## Changes in v0.2
+- F4 'none' vs 'unverifiable' clarified.
+- New flag ai_vendor_affiliation.
+- Anchor 10 (AISLE staff credit).

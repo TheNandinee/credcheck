@@ -207,8 +207,9 @@ def coding_code(
         str, typer.Option("--set", help="calibration|sample|reliability|retest")
     ] = "calibration",
     packets_dir: Annotated[Path, typer.Option(help="packet dir")] = Path("data/interim/packets"),
+    redo: Annotated[list[str] | None, typer.Option(help="re-code these CVE IDs")] = None,
 ) -> None:
     """Code records one by one. Ctrl-C to stop; re-run to resume."""
     from credcheck.coding import form
 
-    form.run(coder, set_name, packets_dir)
+    form.run(coder, set_name, packets_dir, redo)
